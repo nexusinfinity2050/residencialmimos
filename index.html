@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RESIDENCIAL MIMOS - Sistema de Gestión Hotelera Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #0a0e14;
+            --secondary-dark: #151922;
+            --accent-gold: #d4af37;
+            --accent-gold-light: #f4d976;
+            --accent-rose: #c9a690;
+            --text-primary: #ffffff;
+            --text-secondary: #a8b2c1;
+            --text-muted: #6b7280;
+            --border-color: #252b37;
+            --card-bg: #1a1f2e;
+            --hover-bg: #232936;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --shadow-gold: 0 4px 20px rgba(212, 175, 55, 0.15);
+            --shadow-soft: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #0f1419 50%, var(--primary-dark) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(201, 166, 144, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--secondary-dark);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+            animation: slideInLeft 0.5s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .logo {
+            padding: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .logo h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+            margin-bottom: 0.3rem;
+        }
+
+        .logo p {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 300;
+        }
+
+        .nav-section {
+            padding: 1.5rem 1rem;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .nav-section::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .nav-section::-webkit-scrollbar-track {
+            background: var(--secondary-dark);
+        }
+
+        .nav-section::-webkit-scrollbar-thumb {
+            background: var(--accent-gold);
+            border-radius: 3px;
+        }
+
+        .nav-category {
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .nav-category:nth-child(1) { animation-delay: 0.1s; }
+        .nav-category:nth-child(2) { animation-delay: 0.2s; }
+        .nav-category:nth-child(3) { animation-delay: 0.3s; }
+        .nav-category:nth-child(4) { animation-delay: 0.4s; }
+        .nav-category:nth-child(5) { animation-delay: 0.5s; }
+        .nav-category:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .nav-category h3 {
+            font-size: 0.7rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.8rem;
+            padding: 0 1rem;
+            font-weight: 600;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            color: var(--text-secondary);
+            border-radius: 8px;
+            margin-bottom: 0.3rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 3px;
+            background: var(--accent-gold);
+            transform: translateX(-3px);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-item:hover {
+            background: var(--hover-bg);
+            color: var(--text-primary);
+            padding-left: 1.3rem;
+        }
+
+        .nav-item:hover::before {
+            transform: translateX(0);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.15) 0%, transparent 100%);
+            color: var(--accent-gold);
+            border-left: 3px solid var(--accent-gold);
+        }
+
+        .nav-item-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 0.75rem;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-item:hover .nav-item-icon {
+            opacity: 1;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .topbar {
+            background: var(--secondary-dark);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-soft);
+            animation: slideInDown 0.5s ease-out;
+        }
+
+        @keyframes slideInDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .breadcrumb span {
+            color: var(--text-secondary);
+        }
+
+        .breadcrumb .current {
+            color: var(--accent-gold);
+            font-weight: 500;
+        }
+
+        .search-bar {
+            position: relative;
+        }
+
+        .search-bar input {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 0.6rem 1.2rem 0.6rem 2.5rem;
+            color: var(--text-primary);
+            width: 300px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+            width: 400px;
+        }
+
+        .search-bar::before {
+            content: '🔍';
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.5;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .notification-icon {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .notification-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .notification-icon::after {
+            content: '5';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--error);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 5px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: background 0.3s ease;
+        }
+
+        .user-profile:hover {
+            background: var(--hover-bg);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-rose));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .user-info h4 {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .user-info p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Dashboard Content */
+        .dashboard-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .dashboard-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .dashboard-content::-webkit-scrollbar-track {
+            background: var(--primary-dark);
+        }
+
+        .dashboard-content::-webkit-scrollbar-thumb {
+            background: var(--accent-gold);
+            border-radius: 4px;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .page-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.2s; }
+        .stat-card:nth-child(3) { animation-delay: 0.3s; }
+        .stat-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-rose));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-gold);
+            border-color: var(--accent-gold);
+        }
+
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(201, 166, 144, 0.1));
+        }
+
+        .stat-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--accent-gold);
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .stat-trend {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            margin-top: 0.75rem;
+        }
+
+        .stat-trend.positive {
+            color: var(--success);
+        }
+
+        .stat-trend.negative {
+            color: var(--error);
+        }
+
+        /* Module Cards Grid */
+        .modules-section {
+            margin-top: 3rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--accent-gold), transparent);
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .module-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .module-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1), transparent);
+            transform: translate(50%, -50%);
+            transition: transform 0.5s ease;
+        }
+
+        .module-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-gold);
+            border-color: var(--accent-gold);
+        }
+
+        .module-card:hover::after {
+            transform: translate(30%, -30%) scale(1.5);
+        }
+
+        .module-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            transition: transform 0.4s ease;
+        }
+
+        .module-card:hover .module-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .module-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .module-card p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .module-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--accent-gold);
+            border-radius: 12px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .module-badge.ai {
+            background: rgba(139, 92, 246, 0.15);
+            color: #a78bfa;
+        }
+
+        .module-badge.core {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            gap: 1rem;
+            z-index: 1000;
+        }
+
+        .quick-action-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            border: none;
+            color: var(--primary-dark);
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s ease;
+            animation: floatIn 0.6s ease-out backwards;
+        }
+
+        .quick-action-btn:nth-child(1) { animation-delay: 0.7s; }
+        .quick-action-btn:nth-child(2) { animation-delay: 0.8s; }
+
+        @keyframes floatIn {
+            from {
+                opacity: 0;
+                transform: translateY(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .quick-action-btn:hover {
+            transform: scale(1.15) rotate(10deg);
+            box-shadow: 0 6px 30px rgba(212, 175, 55, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 240px;
+            }
+            
+            .search-bar input {
+                width: 200px;
+            }
+            
+            .search-bar input:focus {
+                width: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: -280px;
+                z-index: 1000;
+                transition: left 0.3s ease;
+            }
+            
+            .sidebar.open {
+                left: 0;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>RESIDENCIAL MIMOS</h1>
+                <p>Hotel ERP System</p>
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+                    <p style="font-size: 0.65rem; color: var(--text-muted); line-height: 1.4;">Desarrollado por<br><span style="color: var(--accent-gold); font-weight: 500;">NEXUS INFINITY<br>CORPORATION</span></p>
+                </div>
+            </div>
+            
+            <nav class="nav-section">
+                <div class="nav-category">
+                    <h3>CORE PMS</h3>
+                    <div class="nav-item active">
+                        <span class="nav-item-icon">🏠</span>
+                        Dashboard
+                    </div>
+                    <div class="nav-item">
+                        <span class="nav-item-icon">🎯</span>
+                        Front Office
+                    </div>
+                    <div class="nav-item">
+                        <span class="nav-item-icon">🧹</span>
+                        Housekeeping
+                    </div>
+                    <div class="nav-item">
+                        <span class="nav-item-icon">📊</span>
+                        Revenue Management
+                    </div>
+                    <div class="nav-item">
+                        <span class="nav-item-icon">📅</span>
+                        Reservaciones
+                    </div>
+                </div>
+
+                <div class="nav-category">
+                    <h3>GUEST EXPERIENCE</h3>
+                    <div class="nav-item">
+                        <span class="nav-item-icon">👥</span>
+                        CRM & Perfiles
+                    </div>
+                    <div class="nav-item">
+                        <span class="nav-item-icon">🤖</span>
+                        Concierge AI
+                    </div>
+                    <div class="nav-item">
+                        <span class="nav-item-icon">📱</span>
+                        Mobile App
+                    </div>
+                    <div class="nav-item">
+                        <span class="nav-item-icon">⭐</span>
+                        Loyalty Program
+                    </div>
+                </div>
+
+                <div class="nav-category">
+                    <h3>F&B OPERATIONS</h3>
+                    <div class="nav-item">
+                        <span class="nav-item-icon">🍽️</span>
+                        Restaurant POS
+                    </div>
+                    <div class="nav-item">
+                        <span class="nav-item-icon">🎉</span>
+                        Banquetes & Eventos
+                    </div>
+                    <div class="nav-item">
+                        <span class="nav-item-icon">👨‍🍳</span>
+                        Kitchen Management
+                    </div>
+                    <div class="nav-item">
+                        <span class="nav-item-icon">📋</span>
+                        Menú & Recetas
+                    </div>
+                </div>
+
+                <div class="nav-category">
+                    <h3>FINANCIERO</h3>
+                    <div class="nav-item">
+                        <span class="nav-item-icon">💰</span>
+                        Contabilidad
+                    </div>
+                    <div class="nav-item">
+                        <span class="nav-item-icon">🧾</span>
+                        Facturación
+                    </div>
+                    <div class="nav-item">
+                        <span class="nav-item-icon">💳</span>
+                        Pagos & Gateway
+                    </div>
+                    <div class="nav-item">
+                        <span class="nav-item-icon">📈</span>
+                        Reportes Financieros
+                    </div>
+                </div>
+
+                <div class="nav-category">
+                    <h3>OPERACIONES</h3>
+                    <div class="nav-item">
+                        <span class="nav-item-icon">🔧</span>
+                        Mantenimiento
+                    </div>
+                    <div class="nav-item">
+                        <span class="nav-item-icon">📦</span>
+                        Inventarios
+                    </div>
+                    <div class="nav-item">
+                        <span class="nav-item-icon">🛒</span>
+                        Compras
+                    </div>
+                    <div class="nav-item">
+                        <span class="nav-item-icon">👷</span>
+                        Recursos Humanos
+                    </div>
+                </div>
+
+                <div class="nav-category">
+                    <h3>DISTRIBUCIÓN</h3>
+                    <div class="nav-item">
+                        <span class="nav-item-icon">🌐</span>
+                        Channel Manager
+                    </div>
+                    <div class="nav-item">
+                        <span class="nav-item-icon">💻</span>
+                        Booking Engine
+                    </div>
+                    <div class="nav-item">
+                        <span class="nav-item-icon">📱</span>
+                        OTA Integration
+                    </div>
+                </div>
+
+                <div class="nav-category">
+                    <h3>ANALYTICS & AI</h3>
+                    <div class="nav-item">
+                        <span class="nav-item-icon">📊</span>
+                        Business Intelligence
+                    </div>
+                    <div class="nav-item">
+                        <span class="nav-item-icon">🧠</span>
+                        Predictive Analytics
+                    </div>
+                    <div class="nav-item">
+                        <span class="nav-item-icon">🔮</span>
+                        Demand Forecasting
+                    </div>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <div class="breadcrumb">
+                        <span>RESIDENCIAL MIMOS</span> / <span class="current">Dashboard General</span>
+                    </div>
+                    <div class="search-bar">
+                        <input type="text" placeholder="Buscar módulos, reservas, huéspedes...">
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <div class="notification-icon">🔔</div>
+                    <div class="user-profile">
+                        <div class="user-avatar">RC</div>
+                        <div class="user-info">
+                            <h4>Roberto Carlos</h4>
+                            <p>General Manager</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <div class="page-header">
+                    <h2>Panel de Control Ejecutivo</h2>
+                    <p>Vista integral del rendimiento hotelero • Actualizado hace 2 minutos</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value">87.5%</div>
+                                <div class="stat-label">Ocupación Actual</div>
+                            </div>
+                            <div class="stat-icon">🏨</div>
+                        </div>
+                        <div class="stat-trend positive">
+                            ↑ 5.2% vs mes anterior
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value">$485</div>
+                                <div class="stat-label">ADR Promedio</div>
+                            </div>
+                            <div class="stat-icon">💵</div>
+                        </div>
+                        <div class="stat-trend positive">
+                            ↑ $23 vs semana anterior
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value">$424k</div>
+                                <div class="stat-label">RevPAR Mensual</div>
+                            </div>
+                            <div class="stat-icon">📈</div>
+                        </div>
+                        <div class="stat-trend positive">
+                            ↑ 12.8% vs objetivo
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value">9.2</div>
+                                <div class="stat-label">Guest Satisfaction</div>
+                            </div>
+                            <div class="stat-icon">⭐</div>
+                        </div>
+                        <div class="stat-trend positive">
+                            ↑ 0.3 puntos
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Core Modules Section -->
+                <div class="modules-section">
+                    <h3 class="section-title">CORE - Property Management</h3>
+                    <div class="modules-grid">
+                        <div class="module-card">
+                            <div class="module-icon">🎯</div>
+                            <h3>Front Office</h3>
+                            <p>Gestión completa de reservas, check-in/out, folios y night audit automatizado.</p>
+                            <span class="module-badge core">CORE</span>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">🧹</div>
+                            <h3>Housekeeping</h3>
+                            <p>Control de estado de habitaciones, asignación de personal y gestión de minibar.</p>
+                            <span class="module-badge core">CORE</span>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">📊</div>
+                            <h3>Revenue Management</h3>
+                            <p>Dynamic pricing con ML, yield management y forecasting de demanda.</p>
+                            <span class="module-badge ai">AI POWERED</span>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">📅</div>
+                            <h3>Reservaciones</h3>
+                            <p>Motor de reservas con gestión de grupos, bloqueos y rate parity control.</p>
+                            <span class="module-badge core">CORE</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Guest Experience Modules -->
+                <div class="modules-section">
+                    <h3 class="section-title">Guest Experience & CRM</h3>
+                    <div class="modules-grid">
+                        <div class="module-card">
+                            <div class="module-icon">👥</div>
+                            <h3>CRM 360°</h3>
+                            <p>Perfiles completos de huéspedes, historial de estadías y programa de fidelización.</p>
+                            <span class="module-badge">PREMIUM</span>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">🤖</div>
+                            <h3>Concierge AI</h3>
+                            <p>Asistente virtual con NLP para atención 24/7 y recomendaciones personalizadas.</p>
+                            <span class="module-badge ai">AI POWERED</span>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">📱</div>
+                            <h3>Mobile Guest App</h3>
+                            <p>Check-in móvil, llave digital, control IoT de habitación y servicios on-demand.</p>
+                            <span class="module-badge">PREMIUM</span>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">⭐</div>
+                            <h3>Loyalty Program</h3>
+                            <p>Gestión de puntos, beneficios tier-based y campañas de marketing automation.</p>
+                            <span class="module-badge">PREMIUM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- F&B Modules -->
+                <div class="modules-section">
+                    <h3 class="section-title">Food & Beverage Operations</h3>
+                    <div class="modules-grid">
+                        <div class="module-card">
+                            <div class="module-icon">🍽️</div>
+                            <h3>Restaurant POS</h3>
+                            <p>Punto de venta multi-outlet con integración a folios y kitchen display system.</p>
+                            <span class="module-badge core">CORE</span>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">🎉</div>
+                            <h3>Banquetes & Eventos</h3>
+                            <p>BEO, gestión de espacios, contratos, menú planning y floor plans interactivos.</p>
+                            <span class="module-badge">PREMIUM</span>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">👨‍🍳</div>
+                            <h3>Kitchen Management</h3>
+                            <p>Recetario, costeo, control de porciones y waste management automatizado.</p>
+                            <span class="module-badge">PREMIUM</span>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">🍷</div>
+                            <h3>Bar & Beverage</h3>
+                            <p>Control de inventario de bebidas, mixing costs y análisis de consumo.</p>
+                            <span class="module-badge">PREMIUM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Financial Modules -->
+                <div class="modules-section">
+                    <h3 class="section-title">Módulos Financieros</h3>
+                    <div class="modules-grid">
+                        <div class="module-card">
+                            <div class="module-icon">💰</div>
+                            <h3>Contabilidad General</h3>
+                            <p>Libro mayor, cuentas por cobrar/pagar, reconciliación y reportes P&L.</p>
+                            <span class="module-badge core">CORE</span>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">🧾</div>
+                            <h3>Facturación Electrónica</h3>
+                            <p>CFDI 4.0, city ledger, agencias de viaje y aplicación automatizada de pagos.</p>
+                            <span class="module-badge core">CORE</span>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">💳</div>
+                            <h3>Payment Gateway</h3>
+                            <p>Procesamiento PCI-DSS, tokenización, 3D Secure y métodos de pago alternativos.</p>
+                            <span class="module-badge core">CORE</span>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">📈</div>
+                            <h3>Business Intelligence</h3>
+                            <p>KPIs en tiempo real, dashboards ejecutivos y análisis multidimensional.</p>
+                            <span class="module-badge ai">AI POWERED</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Operations Modules -->
+                <div class="modules-section">
+                    <h3 class="section-title">Operaciones & Mantenimiento</h3>
+                    <div class="modules-grid">
+                        <div class="module-card">
+                            <div class="module-icon">🔧</div>
+                            <h3>Facility Management</h3>
+                            <p>CMMS, órdenes de trabajo, mantenimiento preventivo y gestión de activos.</p>
+                            <span class="module-badge">PREMIUM</span>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">📦</div>
+                            <h3>Inventory Management</h3>
+                            <p>Control perpetuo, almacenes múltiples, análisis ABC y par levels automáticos.</p>
+                            <span class="module-badge core">CORE</span>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">🛒</div>
+                            <h3>Procurement</h3>
+                            <p>Purchase orders, gestión de proveedores, contratos y workflow de aprobaciones.</p>
+                            <span class="module-badge core">CORE</span>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">👷</div>
+                            <h3>Recursos Humanos</h3>
+                            <p>Gestión de empleados, nómina, time & attendance y scheduling optimizado.</p>
+                            <span class="module-badge core">CORE</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Distribution Modules -->
+                <div class="modules-section">
+                    <h3 class="section-title">Ventas & Distribución</h3>
+                    <div class="modules-grid">
+                        <div class="module-card">
+                            <div class="module-icon">🌐</div>
+                            <h3>Channel Manager</h3>
+                            <p>Conectividad OTAs, GDS, metasearch con rate parity control automático.</p>
+                            <span class="module-badge core">CORE</span>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">💻</div>
+                            <h3>Booking Engine</h3>
+                            <p>Motor de reservas directo con optimización de conversión y upselling AI.</p>
+                            <span class="module-badge ai">AI POWERED</span>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">🤝</div>
+                            <h3>Group Sales</h3>
+                            <p>RFP management, contratos grupales, rooming lists y release automation.</p>
+                            <span class="module-badge">PREMIUM</span>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">📊</div>
+                            <h3>Rate Shopping</h3>
+                            <p>Análisis competitivo de tarifas con alertas y recomendaciones de pricing.</p>
+                            <span class="module-badge ai">AI POWERED</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced AI Modules -->
+                <div class="modules-section">
+                    <h3 class="section-title">Inteligencia Artificial Avanzada</h3>
+                    <div class="modules-grid">
+                        <div class="module-card">
+                            <div class="module-icon">🧠</div>
+                            <h3>Predictive Analytics</h3>
+                            <p>Forecasting de demanda, churn prediction y sentiment analysis de reviews.</p>
+                            <span class="module-badge ai">AI POWERED</span>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">🔮</div>
+                            <h3>Dynamic Pricing AI</h3>
+                            <p>Algoritmos ML para optimización de tarifas en tiempo real y yield máximo.</p>
+                            <span class="module-badge ai">AI POWERED</span>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">💬</div>
+                            <h3>NLP Chatbot</h3>
+                            <p>Asistente conversacional multiidioma con comprensión contextual avanzada.</p>
+                            <span class="module-badge ai">AI POWERED</span>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">📸</div>
+                            <h3>Computer Vision</h3>
+                            <p>Reconocimiento facial VIP, análisis de calidad de limpieza y security.</p>
+                            <span class="module-badge ai">AI POWERED</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Specialty Modules -->
+                <div class="modules-section">
+                    <h3 class="section-title">Módulos Especializados 5 Estrellas</h3>
+                    <div class="modules-grid">
+                        <div class="module-card">
+                            <div class="module-icon">💆</div>
+                            <h3>Spa & Wellness</h3>
+                            <p>Agenda de tratamientos, membresías, retail products y therapist scheduling.</p>
+                            <span class="module-badge">PREMIUM</span>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">⛳</div>
+                            <h3>Golf & Resort Amenities</h3>
+                            <p>Tee times, equipment rental, lessons booking y torneos management.</p>
+                            <span class="module-badge">PREMIUM</span>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">👑</div>
+                            <h3>VIP Recognition</h3>
+                            <p>Tracking de VIPs, amenities automáticas, special requests y celebraciones.</p>
+                            <span class="module-badge">PREMIUM</span>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">🌱</div>
+                            <h3>Sustainability</h3>
+                            <p>Carbon footprint, waste management, consumo energético y ESG reporting.</p>
+                            <span class="module-badge">PREMIUM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IoT & Integration Modules -->
+                <div class="modules-section">
+                    <h3 class="section-title">IoT & Integraciones Avanzadas</h3>
+                    <div class="modules-grid">
+                        <div class="module-card">
+                            <div class="module-icon">🏠</div>
+                            <h3>Smart Room IoT</h3>
+                            <p>Control de climatización, iluminación, cortinas y voice assistants integrados.</p>
+                            <span class="module-badge">PREMIUM</span>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">🔐</div>
+                            <h3>Security Systems</h3>
+                            <p>Cerraduras RFID, mobile key, CCTV, access control y safe boxes.</p>
+                            <span class="module-badge core">CORE</span>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">📞</div>
+                            <h3>Communications Hub</h3>
+                            <p>PBX, SMS/WhatsApp, email marketing, push notifications y omnichannel.</p>
+                            <span class="module-badge core">CORE</span>
+                        </div>
+
+                        <div class="module-card">
+                            <div class="module-icon">📺</div>
+                            <h3>IPTV & Entertainment</h3>
+                            <p>Televisión interactiva, streaming, servicios on-demand y guest portal.</p>
+                            <span class="module-badge">PREMIUM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer con Créditos -->
+                <div style="margin-top: 4rem; padding: 2rem; text-align: center; border-top: 1px solid var(--border-color); animation: fadeIn 1s ease-out;">
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+                        © 2026 RESIDENCIAL MIMOS - Sistema de Gestión Hotelera Premium
+                    </p>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                        Desarrollado con excelencia por <span style="background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-light) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600; font-size: 1rem;">NEXUS INFINITY CORPORATION</span>
+                    </p>
+                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">
+                        🏆 30 años de experiencia en ERP hotelero • Arquitectura Cloud-Native • AI-Powered Solutions
+                    </p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+        <button class="quick-action-btn" title="Nueva Reserva">➕</button>
+        <button class="quick-action-btn" title="Ayuda & Soporte">❓</button>
+    </div>
+
+    <script>
+        // Add smooth scroll behavior
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Module cards interaction
+        document.querySelectorAll('.module-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const moduleName = this.querySelector('h3').textContent;
+                console.log(`Módulo seleccionado: ${moduleName}`);
+                // Aquí iría la lógica para abrir el módulo
+            });
+        });
+
+        // Search functionality
+        const searchInput = document.querySelector('.search-bar input');
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            document.querySelectorAll('.module-card').forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const description = card.querySelector('p').textContent.toLowerCase();
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = searchTerm ? 'none' : 'block';
+                }
+            });
+        });
+
+        // Animate stats on load
+        window.addEventListener('load', function() {
+            const stats = document.querySelectorAll('.stat-value');
+            stats.forEach((stat, index) => {
+                setTimeout(() => {
+                    stat.style.transform = 'scale(1.1)';
+                    setTimeout(() => {
+                        stat.style.transform = 'scale(1)';
+                    }, 200);
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
